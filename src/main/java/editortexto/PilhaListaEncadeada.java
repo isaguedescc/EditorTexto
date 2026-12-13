@@ -24,7 +24,7 @@ public class PilhaListaEncadeada {
      * Verifica se a pilha está vazia.
      * @return true se a pilha estiver vazia, false caso contrário.
      */
-    public boolean estaVazia() {
+    public boolean isEmpty() {
         return topo == null;
     }
 
@@ -33,7 +33,7 @@ public class PilhaListaEncadeada {
      * O novo nó se torna o novo 'topo'.
      * @param dado O valor a ser adicionado.
      */
-    public void push(int dado) {
+    public void push(String dado) {
         No novoNo = new No(dado);
 
         // O 'próximo' do novo nó aponta para o antigo topo
@@ -42,7 +42,6 @@ public class PilhaListaEncadeada {
         // O 'topo' agora é o novo nó
         topo = novoNo;
         tamanho++;
-        System.out.println("Elemento " + dado + " adicionado ao topo.");
     }
 
     /**
@@ -50,19 +49,18 @@ public class PilhaListaEncadeada {
      * @return O dado do nó removido.
      * @throws IllegalStateException se a pilha estiver vazia.
      */
-    public int pop() {
-        if (estaVazia()) {
-            throw new IllegalStateException("Pilha vazia! Não é possível remover elementos.");
+    public String pop() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Pilha vazia!");
         }
 
         // 1. Guarda o dado do nó a ser removido
-        int dadoRemovido = topo.dado;
+        String dadoRemovido = topo.dado;
 
         // 2. Move o 'topo' para o próximo nó
         topo = topo.proximo;
 
         tamanho--;
-        System.out.println("Elemento " + dadoRemovido + " removido do topo.");
         return dadoRemovido;
     }
 
@@ -71,11 +69,16 @@ public class PilhaListaEncadeada {
      * @return O dado do nó no topo.
      * @throws IllegalStateException se a pilha estiver vazia.
      */
-    public int peek() {
-        if (estaVazia()) {
-            throw new IllegalStateException("Pilha vazia! Não há elemento no topo.");
+    public String peek() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Pilha vazia!");
         }
         return topo.dado;
+    }
+    
+    public void clear() {
+    	topo = null;
+    	tamanho = 0;
     }
 
     /**

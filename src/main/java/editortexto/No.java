@@ -9,10 +9,10 @@ package editortexto;
  * @author isa
  */
 class No {
-    int dado;
+    String dado;
     No proximo;
 
-    public No(int dado) {
+    public No(String dado) {
         this.dado = dado;
         this.proximo = null; // Inicialmente, aponta para nulo
     }
