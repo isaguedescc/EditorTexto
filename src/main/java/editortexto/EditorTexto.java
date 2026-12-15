@@ -10,9 +10,26 @@ import javax.swing.JTextField;
  */
 public class EditorTexto {
 	
-	private String textoAtual = "...";
+	private String textoAtual = "";
     private PilhaListaEncadeada pilhaDesfazer = new PilhaListaEncadeada();
     private PilhaListaEncadeada pilhaRefazer = new PilhaListaEncadeada();
+
+    // Devolve o texto atual 
+    public String getTextoAtual() {
+        return textoAtual;
+    }
+
+	 // tira os últimos N caracteres, devolve false se não tinha nada para remover
+    public boolean removerUltimosN(int n) {
+        if (textoAtual.isEmpty()) {
+            return false;
+        }
+        if (n > textoAtual.length()) {
+            n = textoAtual.length();   // não dá para remover mais do que existe
+        }
+        registrarMudanca(textoAtual.substring(0, textoAtual.length() - n));
+        return true;
+    }
 	
     public String desfazer() {
         if (pilhaDesfazer.isEmpty()) {
@@ -41,6 +58,13 @@ public class EditorTexto {
     	pilhaRefazer.clear();
     	textoAtual = textoAtual + novo;
     }
+
+	// Modo diagnóstico, mostra as duas pilhas
+    public String getDiagnostico() {
+        return "PILHA DESFAZER (" + pilhaDesfazer.tamanho() + " estados)\n" + pilhaDesfazer
+             + "\n\nPILHA REFAZER (" + pilhaRefazer.tamanho() + " estados)\n" + pilhaRefazer;
+    }
+}
 	
 
     public static void main(String[] args) {
