@@ -121,7 +121,7 @@ public class EditorTexto{
     	//Deixando a janela visível
     	janela.setVisible(true);
     	
-        // método do botão inserir para, adicionar texto na tela 
+        // ação do botão inserir para, adicionar texto na tela 
         inserir.addActionListener( e -> {
             String textoDigitado = campoEntrada.getText(); // pega o que foi digitado
             if(!textoDigitado.isEmpty()){
@@ -132,10 +132,22 @@ public class EditorTexto{
             }
         });
         
+        // ação botao de desfazer
+        desfazer.addActionListener(e -> {
+            String resultado = editor.desfazer(); 
+            texto.setText(editor.getTextoAtual()); // Atualiza o texto na tela
+    
+            // Se a pilha estava vazia
+            if (resultado.equals("Não há ações para desfazer")) {
+                JOptionPane.showMessageDialog(janela, resultado, "Aviso", JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
         
     }
 
-    private void registrarMudanca(String substring) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    private void registrarMudanca(String novoTexto) {
+        pilhaDesfazer.push(textoAtual); // salva como tava nates de apagar
+        pilhaRefazer.clear();
+        textoAtual = novoTexto;
     }
 }
