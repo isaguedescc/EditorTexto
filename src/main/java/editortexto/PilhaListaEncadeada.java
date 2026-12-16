@@ -88,5 +88,24 @@ public class PilhaListaEncadeada {
     public int tamanho() {
         return tamanho;
     }
+
+    @Override
+public String toString() {
+    StringBuilder resultado = new StringBuilder();
+
+    No atual = topo;
+
+    while (atual != null) {
+        resultado.append(atual.dado);
+
+        if (atual.proximo != null) {
+            resultado.append("\n");
+        }
+
+        atual = atual.proximo;
+    }
+
+    return resultado.toString();
+}
     
 }
