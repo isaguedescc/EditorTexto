@@ -1,4 +1,4 @@
-package editordetexto;
+package editortexto;
 
 import javax.swing.*;
 import java.awt.*;
