@@ -12,9 +12,9 @@ import javax.swing.JScrollPane;
  * @author isa
  */
 public class EditorTexto{
-	//Para armazenar o texto que está sendo editado no momento.
-	private String textoAtual = "";
-	//Definição de atributos do tipo PilhaListaEncadeada e instanciação de dois objetos 
+    //Para armazenar o texto que está sendo editado no momento.
+    private String textoAtual = "";
+    //Definição de atributos do tipo PilhaListaEncadeada e instanciação de dois objetos 
     private PilhaListaEncadeada pilhaDesfazer = new PilhaListaEncadeada();
     private PilhaListaEncadeada pilhaRefazer = new PilhaListaEncadeada();
 	
@@ -92,8 +92,7 @@ public class EditorTexto{
     	JButton exportar = new JButton("exportar");
     	exportar.setBounds(1400,10,90,40);
     	JButton inserir = new JButton("Inserir");
-        inserir.setBounds(300,10,100,50);
-    	
+        inserir.setBounds(430, 70, 100, 35);                            	
     	//Criação de uma área de texto, e comandos que o definem como não editável(setEditable(false)),
     	//quebra de linha toda vez que chegar na borda(setlineWrap(true)) e faz uma quebra entre palavras, sem cortar no meio
     	JTextArea texto = new JTextArea();
@@ -118,10 +117,25 @@ public class EditorTexto{
     	janela.add(exportar);
     	janela.add(texto);
     	janela.add(inserir);
-    	
+    	janela.add(campoEntrada);
     	//Deixando a janela visível
     	janela.setVisible(true);
-    		
-    
+    	
+        // método do botão inserir para, adicionar texto na tela 
+        inserir.addActionListener( e -> {
+            String textoDigitado = campoEntrada.getText(); // pega o que foi digitado
+            if(!textoDigitado.isEmpty()){
+                editor.inserir(textoDigitado +" ");
+                texto.setText(editor.getTextoAtual());
+                campoEntrada.setText("");
+                campoEntrada.requestFocus();
+            }
+        });
+        
+        
+    }
+
+    private void registrarMudanca(String substring) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }
