@@ -62,3 +62,6 @@ Nesse sentido, a **alocação dinâmica** mostra-se mais eficaz e adequada para 
 ## 👨‍💻 Autoria
  **Integrantes:**
  
+- [@isaguedescc](https://github.com/isaguedescc)
+- [@LeilaneCampos](https://github.com/LeilaneCampos)
+- [@izaguedess](https://github.com/izaguedess)
